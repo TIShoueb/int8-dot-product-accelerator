@@ -64,4 +64,3 @@ always_ff @(posedge clk) begin
     end
 end
 endmodule
-`default_nettype wire

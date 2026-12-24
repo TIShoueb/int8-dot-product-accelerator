@@ -1,0 +1,53 @@
+21. Printing statistics.
+
+=== mac_top ===
+
+   Number of wires:                456
+   Number of wire bits:            491
+   Number of public wires:          11
+   Number of public wire bits:      46
+   Number of ports:                  9
+   Number of port bits:             42
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                469
+     sky130_fd_sc_hd__a2111o_1       1
+     sky130_fd_sc_hd__a2111oi_0      1
+     sky130_fd_sc_hd__a211oi_1      10
+     sky130_fd_sc_hd__a21boi_0       1
+     sky130_fd_sc_hd__a21o_1         1
+     sky130_fd_sc_hd__a21oi_1       15
+     sky130_fd_sc_hd__a221oi_1       1
+     sky130_fd_sc_hd__a22o_1         4
+     sky130_fd_sc_hd__a22oi_1        4
+     sky130_fd_sc_hd__a31oi_1        3
+     sky130_fd_sc_hd__a32oi_1        1
+     sky130_fd_sc_hd__and2_0         7
+     sky130_fd_sc_hd__and3_1         6
+     sky130_fd_sc_hd__and3b_1        1
+     sky130_fd_sc_hd__and4_1         1
+     sky130_fd_sc_hd__clkinv_1      10
+     sky130_fd_sc_hd__dfxtp_1       22
+     sky130_fd_sc_hd__maj3_1        48
+     sky130_fd_sc_hd__nand2_1       63
+     sky130_fd_sc_hd__nand2b_1       8
+     sky130_fd_sc_hd__nand3_1        4
+     sky130_fd_sc_hd__nand4_1        5
+     sky130_fd_sc_hd__nor2_1        57
+     sky130_fd_sc_hd__nor2b_1       17
+     sky130_fd_sc_hd__nor3_1        11
+     sky130_fd_sc_hd__o21a_1         1
+     sky130_fd_sc_hd__o21ai_0       13
+     sky130_fd_sc_hd__o21bai_1       1
+     sky130_fd_sc_hd__o22ai_1        2
+     sky130_fd_sc_hd__or2_0          1
+     sky130_fd_sc_hd__or3_1          2
+     sky130_fd_sc_hd__xnor2_1       89
+     sky130_fd_sc_hd__xnor3_1       10
+     sky130_fd_sc_hd__xor2_1        40
+     sky130_fd_sc_hd__xor3_1         8
+
+   Chip area for module '\mac_top': 3713.561600
+     of which used for sequential elements: 440.422400 (11.86%)
+

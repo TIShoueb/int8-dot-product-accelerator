@@ -1,0 +1,31 @@
+## run command          yosys -s synth.ys
+
+# Synthesis of mac_top to sky130_fd_sc_hd, typical corner
+
+read_verilog build/mac_top.v
+hierarchy -check -top mac_top
+
+# Generic synthesis: optimise, extract FSMs, flatten the hierarchy
+# it remove dead logic, simplify constants turn everything into generic gates
+#faltten removes the module boundaries-  optimized constrol and datapath together 
+synth -top mac_top -flatten
+
+# Technology mapping: flip-flops, then combinational logic (delay target 10000 ps)
+
+# Replaces every generic flip-flop with the best-matching flip-flop cell from the library
+dfflibmap -liberty sky130_fd_sc_hd__tt_025C_1v80.lib    
+
+# maps all the combinational logic to library cells. - D: timing target in ps, -liberty: library file, -dont_use: cells to avoid using in mapping 
+abc -D 10000 -liberty sky130_fd_sc_hd__tt_025C_1v80.lib -dont_use *lpflow* -dont_use *probe*
+
+# Constants to tie cells, remove leftovers
+# -singleton means one tie cell for all constants, not one per wire
+hilomap -singleton -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+# remove unknown values, tie them to zero
+setundef -zero
+# delete unused cells and wires
+opt_clean -purge
+
+# Reports and netlist
+tee -o reports/area_A.rpt stat -liberty sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr netlist/mac_top_sky130.v

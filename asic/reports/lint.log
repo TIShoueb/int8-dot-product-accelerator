@@ -1,0 +1,18 @@
+%Warning-EOFNEWLINE: ../rtl/mac_controlpath.sv:67:22: Missing newline at end of file (POSIX 3.206).
+                                                    : ... Suggest add newline.
+   67 | `default_nettype wire
+      |                      ^
+                     ... For warning description see https://verilator.org/warn/EOFNEWLINE?v=5.031
+                     ... Use "/* verilator lint_off EOFNEWLINE */" and lint_on around source to disable this message.
+%Warning-EOFNEWLINE: ../rtl/mac_top.sv:38:10: Missing newline at end of file (POSIX 3.206).
+                                            : ... Suggest add newline.
+   38 | endmodule
+      |          ^
+%Error: Exiting due to 2 warning(s)
+
+
+
+
+
+verilator --lint-only -Wall -Wno-fatal --top-module mac_top \
+  ../rtl/mac_pkg.sv ../rtl/mac_datapath.sv ../rtl/mac_controlpath.sv ../rtl/mac_top.sv
